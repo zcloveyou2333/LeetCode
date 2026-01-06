@@ -1,0 +1,79 @@
+# -*- coding: utf-8 -*-
+"""
+LeetCode 139. 单词拆分
+
+题目链接: https://leetcode.cn/problems/word-break/
+
+难度: 中等
+标签: 字典树, 记忆化搜索, 数组, 哈希表, 字符串, 动态规划
+
+题目描述:
+给你一个字符串 s 和一个字符串列表 wordDict 作为字典。如果可以利用字典中出现的单词拼接出 s 则返回 true 。
+
+注意：不要求字典中出现的单词全部都使用，并且字典中的单词可以重复使用。
+
+示例 1:
+输入: s = "leetcode", wordDict = ["leet", "code"]
+输出: true
+解释: 返回 true 因为 "leetcode" 可以由 "leet" 和 "code" 拼接成。
+
+示例 2:
+输入: s = "applepenapple", wordDict = ["apple", "pen"]
+输出: true
+解释: 返回 true 因为 "applepenapple" 可以由 "apple" "pen" "apple" 拼接成。
+     注意，你可以重复使用字典中的单词。
+
+示例 3:
+输入: s = "catsandog", wordDict = ["cats", "dog", "sand", "and", "cat"]
+输出: false
+
+提示:
+- 1 <= s.length <= 300
+- 1 <= wordDict.length <= 1000
+- 1 <= wordDict[i].length <= 20
+- s 和 wordDict[i] 仅由小写英文字母组成
+- wordDict 中的所有字符串 互不相同
+
+核心思想:
+动态规划：dp[i] 表示 s[0:i] 能否被拆分。
+dp[i] = dp[j] and s[j:i] in wordDict，其中 j < i
+时间复杂度: O(n^2)
+空间复杂度: O(n)
+"""
+
+
+class Solution:
+    def wordBreak(self, s, wordDict):
+        """
+        动态规划
+        """
+        word_set = set(wordDict)
+        n = len(s)
+        dp = [False] * (n + 1)
+        dp[0] = True  # 空字符串可以被拆分
+        
+        for i in range(1, n + 1):
+            for j in range(i):
+                if dp[j] and s[j:i] in word_set:
+                    dp[i] = True
+                    break
+        
+        return dp[n]
+
+
+if __name__ == '__main__':
+    solution = Solution()
+    
+    # 测试用例 1
+    s1 = "leetcode"
+    wordDict1 = ["leet", "code"]
+    print(f"输入: s = \"{s1}\", wordDict = {wordDict1}")
+    result1 = solution.wordBreak(s1, wordDict1)
+    print(f"输出: {result1}")  # True
+    
+    # 测试用例 2
+    s2 = "applepenapple"
+    wordDict2 = ["apple", "pen"]
+    print(f"\n输入: s = \"{s2}\", wordDict = {wordDict2}")
+    result2 = solution.wordBreak(s2, wordDict2)
+    print(f"输出: {result2}")  # True
