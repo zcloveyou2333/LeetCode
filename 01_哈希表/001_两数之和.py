@@ -45,14 +45,39 @@ class Solution:
         """
         哈希表解法
         """
-        hashmap = {}
+        # # 创建一个空哈希表，用来存储：{数字值: 该数字的索引}
+        # # 例如：{2: 0, 7: 1} 表示数字2在索引0，数字7在索引1
+        # hashmap = {}
+        
+        # # 遍历数组，enumerate 同时获取索引 i 和对应的数字 num
+        # # 例如：nums = [2,7,11,15]，第一次循环 i=0, num=2；第二次 i=1, num=7
+        # for i, num in enumerate(nums):
+        #     # 计算"补数"：如果当前数字是 num，那么需要的另一个数字就是 target - num
+        #     # 例如：target=9, num=2，那么 complement = 9-2 = 7（需要找数字7）
+        #     complement = target - num
+            
+        #     # 检查这个"补数"是否已经在哈希表中（即之前是否见过这个数字）
+        #     # 如果找到了，说明找到了两个数：之前见过的 complement 和当前的 num
+        #     if complement in hashmap:
+        #         # 返回两个索引：[补数的索引, 当前数字的索引]
+        #         # hashmap[complement] 是之前存储的补数的索引
+        #         # i 是当前数字的索引
+        #         return [hashmap[complement], i]
+            
+        #     # 如果没找到补数，就把当前数字和它的索引存入哈希表
+        #     # 这样后面遍历时，如果遇到 complement，就能快速找到当前这个数字
+        #     # 注意：先查表再存表，避免自己和自己匹配（例如 num=3, target=6, complement=3）
+        #     hashmap[num] = i
+        
+        # # 如果遍历完整个数组都没找到，返回空列表（题目保证有答案，这行通常不会执行）
+        # return []
+        mp = {}
         for i, num in enumerate(nums):
-            complement = target - num
-            if complement in hashmap:
-                return [hashmap[complement], i]
-            hashmap[num] = i
+            num_2 = target - num
+            if num_2 in mp:
+                return [mp[num_2], i]
+            mp[num] = i
         return []
-
 
 if __name__ == '__main__':
     solution = Solution()

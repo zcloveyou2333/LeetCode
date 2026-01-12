@@ -43,14 +43,20 @@ class Solution:
         排序作为key的方法
         """
         from collections import defaultdict
-        groups = defaultdict(list)
+        # groups = defaultdict(list)
         
-        for s in strs:
-            # 将字符串排序后作为key
-            key = ''.join(sorted(s))
-            groups[key].append(s)
+        # for s in strs:
+        #     # 将字符串排序后作为key
+        #     key = ''.join(sorted(s))
+        #     groups[key].append(s)
         
-        return list(groups.values())
+        # return list(groups.values())
+        mp = defaultdict(list)
+
+        for str in strs:
+            key = "".join(sorted(str))
+            mp[key].append(str)
+        return list(mp.values())
     
     def groupAnagrams2(self, strs):
         """
